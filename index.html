@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adventskalender für Luan</title>
-  <link rel="icon" href="favicon-luan.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <script>(function(){if(window.innerWidth>720){window.__PHONE=1;document.documentElement.classList.add('phone');try{Object.defineProperty(window,'innerWidth',{get:function(){return 420},configurable:true})}catch(e){}}})();</script>
@@ -795,10 +794,10 @@ const INHALT = {
   3: {typ:"asmr", titel:"Christmas-ASMR", text:"Kopfhörer auf, Licht aus, Augen zu. Knapp zehn Minuten, nur für dich. <3", src:"audio/tag3.mp3"},
   5: {typ:"irl", hint:"Hinten in der Ecke deines Kleiderschranks, im untersten Fach links bei deinen Hosen."},
   6: {icon:"", typ:"gutschein", titel:"Wellness-Tag", text:"Gutschein für einen Wellness-Tag zu zweit. Einlösbar, wann du willst :)"},
-  7: {typ:"irl", hand: true},
+  7: {typ:"irl", hint:"Im Schrank links, ganz unten neben dem Lego, hinter dem Sack."},
   8: {typ:"brief"},
   9: {typ:"irl", hint:"Im Regal unter dem Fernseher, hinten in der Ecke beim Malbuch."},
-  10: {typ:"irl"},
+  10: {typ:"irl", hint:"In der grauen Box neben deinem Pult."},
   11: {icon:"", typ:"gutschein", titel:"Einladung: Schlittschuhlaufen", text:"Wir gehen Schlittschuhlaufen. Wer zuerst hinfällt, zahlt den heissen Punsch."},
   12: {typ:"irl", hint:"Am Schminktisch, in der Schublade ganz links."},
   13: {typ:"irl", hint:"Im linken Schrank, hinter der Tür, ganz unten."},
@@ -1055,8 +1054,7 @@ function showContent(d){
     G.set(9,8,"#ffd23a");G.set(12,6,"#ffd23a");G.set(11,7,"#ffffff");G.paint(cv,7);box.appendChild(cv);
     const a=document.createElement("audio");a.src=it.src;a.controls=true;a.preload="metadata";a.className="asmraud";box.appendChild(a);
     content.appendChild(box);
-    const dla=el("button","btn red","ASMR speichern");dla.onclick=async()=>{dla.disabled=true;try{const blob=await (await fetch(it.src)).blob();const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
-      if(dl)await dl.save({filename:"christmas-asmr.mp3",data:blob});else{const l=document.createElement("a");l.href=URL.createObjectURL(blob);l.download="christmas-asmr.mp3";document.body.appendChild(l);l.click();l.remove()}}catch(e){}dla.disabled=false};content.appendChild(dla);
+    const dla=el("button","btn red","ASMR speichern");const sva=fileSaver(it.src,"christmas-asmr.mp3");dla.onclick=()=>sva(dla);content.appendChild(dla);
     const close=el("button","btn","Schliessen");close.onclick=()=>{try{a.pause()}catch(e){}hide()};content.appendChild(close);
     overlay.classList.add("show");overlay.querySelector(".win").scrollTop=0;return;
   }
@@ -1392,10 +1390,21 @@ function buildWall(){
   const a=el("button","btn red","Herunterladen");a.onclick=()=>saveCanvas(big,"hintergrund-pinguine.png");
   wrap.append(img,a,el("div","dekohint","AUF DEM HANDY: BILD GEDRÜCKT HALTEN → IN FOTOS SICHERN"));return wrap;
 }
+function shareOrDownload(blob,name){
+  /* Handy: Teilen-Menue (dort "Bild/Video sichern"), sonst normaler Download. Kein await davor, sonst blockt iOS. */
+  try{const file=new File([blob],name,{type:blob.type||"application/octet-stream"});
+    if(navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(()=>{});return true}}catch(e){}
+  const u=URL.createObjectURL(blob),a=document.createElement("a");a.download=name;a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return true}
+function dataURLBlob(du){const [h,b64]=du.split(",");const bin=atob(b64),arr=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)arr[k]=bin.charCodeAt(k);return new Blob([arr],{type:(h.match(/:(.*?);/)||[,"image/png"])[1]})}
 async function saveCanvas(cv,name){
-  try{const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
-    if(dl){const blob=await new Promise(r=>cv.toBlob(r,"image/png"));await dl.save({filename:name,data:blob});return true}}catch(e){if(e&&e.code==="declined")return false}
-  const a=document.createElement("a");a.download=name;a.href=cv.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();return true}
+  if(window.claude&&window.claude.use){try{const dl=await window.claude.use("downloads");if(dl){const blob=await new Promise(r=>cv.toBlob(r,"image/png"));await dl.save({filename:name,data:blob});return true}}catch(e){if(e&&e.code==="declined")return false}}
+  return shareOrDownload(dataURLBlob(cv.toDataURL("image/png")),name)}
+function fileSaver(src,name){
+  let blob=null;fetch(src).then(r=>r.blob()).then(b=>{blob=b}).catch(()=>{});
+  return async(btn)=>{
+    if(window.claude&&window.claude.use){try{btn.disabled=true;const b=blob||await (await fetch(src)).blob();const dl=await window.claude.use("downloads");if(dl){await dl.save({filename:name,data:b});btn.disabled=false;return}}catch(e){btn.disabled=false;if(e&&e.code==="declined")return}}
+    if(blob){shareOrDownload(blob,name);return}
+    btn.textContent="Lädt … nochmal tippen";fetch(src).then(r=>r.blob()).then(b=>{blob=b;btn.textContent=name.endsWith(".mp3")?"ASMR speichern":"Video speichern"}).catch(()=>{const a=document.createElement("a");a.href=src;a.download=name;a.target="_blank";document.body.appendChild(a);a.click();a.remove()})}}
 function buildFlug(){
   const W=192,H=120,GROUND=108,cv=el("canvas","px");cv.width=W;cv.height=H;cv.tabIndex=0;
   cv.style.cssText="width:min(576px,100%);height:auto;image-rendering:pixelated;box-shadow:0 0 0 4px var(--ink);cursor:pointer;outline:none;touch-action:manipulation;display:block;margin:4px auto 10px";
