@@ -772,9 +772,9 @@ const STORY = {
   12:"Draussen im Schneesturm hören sie ein leises Fiepen. Hinter der grossen Tanne sitzt etwas Kleines, Braunes mit einer viel zu grossen Mütze.",
   13:"Es ist ein Dackel. Er friert, er hat Hunger, und er schaut {er} an, als hätte er sich längst entschieden.",
   14:"Der Dackel bleibt «nur für eine Nacht». Am Morgen liegt er zwischen den beiden auf dem Sofa. Von einer Nacht spricht niemand mehr.",
-  15:"Er bekommt einen roten Schal, einen Platz am Kamin und einen Namen: {hund}. Jetzt sind sie zu dritt.",
+  15:"Er bekommt einen roten Schal und einen Namen: {hund}. Jetzt sind sie zu dritt. Zur Feier holen sie die grösste Tanne aus dem Wald. {er} hält die Leiter, {sie} hängt die Kugeln auf, und {hund} bewacht die Lichterkette. Mit den Zähnen.",
   16:"{hund} hat das Sofa erobert. {sie} und {er} sitzen auf dem Teppich. Es fühlt sich trotzdem richtig an.",
-  17:"Sie schmücken die grosse Tanne vor dem Haus. {er} hält die Leiter, {sie} hängt die Kugeln auf, und {hund} bewacht die Lichterkette. Mit den Zähnen.",
+  17:"{hund} zittert und kann nicht einschlafen. Also kuscheln sich alle drei vor den Kamin, und {sie} erzählt eine Gutenachtgeschichte. Ganz leise. Bis alle schlafen.",
   18:"Heute duftet das ganze Haus nach Keksen. {hund} darf zum ersten Mal beim Backen zuschauen. Am liebsten mag er die, die runterfallen.",
   19:"Am Abend zählen sie, was sie schon haben: ein Dach, ein Sofa, ein Feuer, einen Hund. Und einander. Die Liste ist kurz und trotzdem alles.",
   20:"{sie} stellt Milch und Kekse auf den Kamin. «Für den Weihnachtsmann», sagt sie. {er} isst nur einen. Vielleicht zwei.",
@@ -791,6 +791,7 @@ const fill = t => t.replaceAll("{sie}",CONFIG.sie).replaceAll("{er}",CONFIG.er).
            link + linkText, typ:"gutschein"                      */
 const INHALT = {
   4: {icon:"", typ:"gutschein", titel:"Einladung: Weihnachtsmarkt", text:"Das ist eine Einladung zum Weihnachtsmarkt. Du kannst sie heute einlösen oder wann du willst :)"},
+  17: {typ:"asmr", titel:"Gutenacht-ASMR", text:"Für den Kleinen. Und für dich. Kopfhörer auf, Licht aus, Augen zu. <3", src:"audio/tag17.mp3"},
   3: {typ:"asmr", titel:"Christmas-ASMR", text:"Kopfhörer auf, Licht aus, Augen zu. Knapp zehn Minuten, nur für dich. <3", src:"audio/tag3.mp3"},
   5: {typ:"irl", hint:"Hinten in der Ecke deines Kleiderschranks, im untersten Fach links bei deinen Hosen."},
   6: {icon:"", typ:"gutschein", titel:"Wellness-Tag", text:"Gutschein für einen Wellness-Tag zu zweit. Einlösbar, wann du willst :)"},
@@ -813,7 +814,7 @@ const INHALT = {
   14: { typ:"tomo", titel:"Der Dackel bleibt!", text:"Ab heute wohnt er bei dir. Kümmere dich um ihn: füttern, spielen, streicheln. Er freut sich jeden Tag auf dich." },
   20: { typ:"wall", titel:"Ein Hintergrund für dein Handy", text:"Wir zwei als Pixel-Pinguine, mit Lebkuchen. Damit du uns jeden Tag siehst." },
   22: { typ:"flug", titel:"Schlitten-Probeflug!", text:"Flieg den Schlitten durch die Nacht. Sammle Sterne und Geschenke, und pass auf die Kamine auf." },
-  17: { typ:"baum", titel:"Schmück unseren Baum!", text:"Zieh die Sachen an die grosse Tanne. Lebkuchen hilft mit." },
+  15: { typ:"baum", titel:"Schmück unseren Baum!", text:"Zieh die Sachen an die grosse Tanne. Lebkuchen hilft mit." },
 };
 const IDEEN = ["ein Foto von uns","eine kleine Nachricht","ein Insider-Witz","ein Gutschein","ein Rätsel","ein Lied","eine Erinnerung","ein kurzes Video","ein Gedicht","ein Rezept zum Zusammen-Backen"];
 
@@ -1054,7 +1055,8 @@ function showContent(d){
     G.set(9,8,"#ffd23a");G.set(12,6,"#ffd23a");G.set(11,7,"#ffffff");G.paint(cv,7);box.appendChild(cv);
     const a=document.createElement("audio");a.src=it.src;a.controls=true;a.preload="metadata";a.className="asmraud";box.appendChild(a);
     content.appendChild(box);
-    const dla=el("button","btn red","ASMR speichern");const sva=fileSaver(it.src,"christmas-asmr.mp3");dla.onclick=()=>sva(dla);content.appendChild(dla);
+    const dla=el("button","btn red","ASMR speichern");const sva=fileSaver(it.src,(d===17?"gutenacht":"christmas")+"-asmr.mp3");dla.onclick=()=>sva(dla);content.appendChild(dla);
+    a.addEventListener("error",()=>{const ph=el("p",null,"Die Aufnahme kommt noch. Schau später nochmal rein :)");a.replaceWith(ph);dla.remove()});
     const close=el("button","btn","Schliessen");close.onclick=()=>{try{a.pause()}catch(e){}hide()};content.appendChild(close);
     overlay.classList.add("show");overlay.querySelector(".win").scrollTop=0;return;
   }
@@ -1192,12 +1194,12 @@ const COMIC={
      {bg:"storm",it:[["dog",30],["heart",40,24],["er",58]],cap:"Ein Dackel. Er friert und schaut {er} an, als hätte er sich längst entschieden."}],
  14:[{bg:"roomdark",it:[["sofa",34],["dog",6],["sie",66]],say:[["sie","Nur für eine Nacht, okay?"]]},
      {bg:"room",it:[["sofa",30],["sie",28,-6],["dog",40,-8],["er",54,-6]],cap:"Am Morgen.",say:[["er","Er braucht einen Namen."]]}],
- 15:[{bg:"roomdark",it:[["kamin",36,0,0,1],["dog",40],["sie",8]],cap:"{hund} zittert und kann nicht einschlafen."},
-     {bg:"roomdark",it:[["sie",20],["dog",36],["er",62],["zz",70,20]],cap:"Tara erzählt eine Gutenachtgeschichte. Ganz leise. Bis alle drei schlafen."}],
+ 15:[{bg:"day",it:[["tree",34],["er",8],["sie",66]],cap:"Die grösste Tanne aus dem Wald.",say:[["sie","Ich häng die Kugeln auf!"],["er","Ich halt die Leiter."]]},
+     {bg:"day",it:[["tree",34,0,1],["dog",58]],cap:"{hund} bewacht die Lichterkette. Mit den Zähnen."}],
  16:[{bg:"day",it:[["sie",12],["dog",36],["er",64]],cap:"Minus 15 Grad. Alle frieren.",say:[["er","Ich spür meine Flossen nicht mehr."]]},
      {bg:"room",it:[["sie",22],["kakao",40,44],["er",54]],say:[["sie","Kakao?"]]}],
- 17:[{bg:"day",it:[["tree",34],["er",8],["sie",66]],cap:"Die grösste Tanne aus dem Wald.",say:[["sie","Ich häng die Kugeln auf!"],["er","Ich halt die Leiter."]]},
-     {bg:"day",it:[["tree",34,0,1],["dog",58]],cap:"{hund} bewacht die Lichterkette. Mit den Zähnen."}],
+ 17:[{bg:"roomdark",it:[["kamin",36,0,0,1],["dog",40],["sie",8]],cap:"{hund} zittert und kann nicht einschlafen."},
+     {bg:"roomdark",it:[["sie",20],["dog",36],["er",62],["zz",70,20]],cap:"Tara erzählt eine Gutenachtgeschichte. Ganz leise. Bis alle drei schlafen."}],
  18:[{bg:"room",it:[["plate",40,48],["sie",10],["er",66]],cap:"Heute wird gebacken: Kekse!"},
      {bg:"room",it:[["plate",30,48],["dog",50]],cap:"{hund} schaut zu. Und klaut fast."}],
  19:[{bg:"roomdark",it:[["kamin",36],["sie",8],["er",70]],cap:"Die Streichhölzer sind nass. Es wird kalt.",say:[["er","Und jetzt?"]]},
@@ -1225,7 +1227,7 @@ const CHOICE={
  16:{q:"Mit oder ohne Marshmallows?",a:["Mit","Ohne"],r:["Mit. Mit sehr vielen.","Ohne. Dafür doppelt Schoggi."]},
  18:{q:"Welche Form wird ausgestochen?",a:["Sterne","Herzen"],r:["Lauter Sterne. Einer ist ein bisschen schief.","Lauter Herzen. Eins ist für {hund}."]}
 };
-const MORGEN={1:"Beim Bauen fällt etwas aus Taras Tasche.",2:"Die erste Nacht zwischen halben Wänden ist viel zu still.",3:"Morgen wird nicht gebaut.",4:"Beim Dachdecken liegt etwas Eckiges im Schnee.",5:"Heute Nacht schleicht jemand ums Haus.",6:"Das Haus braucht ein Sofa.",7:"Tara will dir etwas sagen.",8:"Für den Kamin muss gegraben werden. Tief.",9:"Zum ersten Mal soll es warm werden.",10:"Der See ist gefroren.",11:"Am Horizont wird der Himmel dunkel.",12:"Wer fiept da draussen?",13:"Darf er bleiben?",14:"Der Hund kann nicht einschlafen.",15:"Draussen: minus 15 Grad.",16:"Sie holen die grösste Tanne aus dem Wald.",17:"Der Ofen ist schon heiss.",18:"Heute Abend will das Feuer nicht brennen.",19:"Alle vor dem Haus aufstellen. Foto!",20:"Die längste Nacht des Jahres kommt.",21:"Am Himmel fliegt etwas Rotes.",22:"Morgen Nacht: Schau nach oben.",23:"Heiligabend."};
+const MORGEN={1:"Beim Bauen fällt etwas aus Taras Tasche.",2:"Die erste Nacht zwischen halben Wänden ist viel zu still.",3:"Morgen wird nicht gebaut.",4:"Beim Dachdecken liegt etwas Eckiges im Schnee.",5:"Heute Nacht schleicht jemand ums Haus.",6:"Das Haus braucht ein Sofa.",7:"Tara will dir etwas sagen.",8:"Für den Kamin muss gegraben werden. Tief.",9:"Zum ersten Mal soll es warm werden.",10:"Der See ist gefroren.",11:"Am Horizont wird der Himmel dunkel.",12:"Wer fiept da draussen?",13:"Darf er bleiben?",14:"Sie holen die grösste Tanne aus dem Wald.",15:"Draussen: minus 15 Grad.",16:"{hund} kann nicht einschlafen.",17:"Der Ofen ist schon heiss.",18:"Heute Abend will das Feuer nicht brennen.",19:"Alle vor dem Haus aufstellen. Foto!",20:"Die längste Nacht des Jahres kommt.",21:"Am Himmel fliegt etwas Rotes.",22:"Morgen Nacht: Schau nach oben.",23:"Heiligabend."};
 let COMIC_SPR=null;
 function comicSprites(){if(COMIC_SPR)return COMIC_SPR;const S={},mk=(w,h,f)=>{const G=Grid(w,h);f(G);const c=document.createElement("canvas");G.paint(c,1);return c};
   const pen=w=>{const c=document.createElement("canvas");paintPenguin(c,w,1);return c};S.sie=pen("sie");S.er=pen("er");
@@ -1272,7 +1274,7 @@ function comicPanel(P,d){
   if(P.bg==="day"){sky("#9fd3ff","#cfe9ff");c.fillStyle="#ffffff";[[10,8],[60,12],[80,6]].forEach(([x,y])=>{c.fillRect(x,y,10,2);c.fillRect(x+2,y-1,6,1)})}
   if(P.bg==="night"||P.bg==="storm"){sky(P.bg==="storm"?"#141c3a":"#1b2a5a",P.bg==="storm"?"#1e2a50":"#2a4488");c.fillStyle="#ffffff";for(let i=0;i<(P.bg==="storm"?90:22);i++)c.fillRect(Math.floor(R()*W),Math.floor(R()*GR),1,1);
     if(P.bg==="night"){c.fillStyle="#fff6c8";for(let y=-3;y<=3;y++)for(let x=-3;x<=3;x++)if(x*x+y*y<=10)c.fillRect(84+x,9+y,1,1)}}
-  const FURN={sofa:7,kamin:9,tree:17,table:16,basket:13,dog:15},upto=Math.max(0,(d||1)-1);
+  const FURN={sofa:7,kamin:9,tree:15,table:16,basket:13,dog:17},upto=Math.max(0,(d||1)-1);
   if(ROOM){const fire=P.it.some(i=>i[0]==="kamin"&&i[3]);c.drawImage(homeView(0,false,{raw:true,upto,fire}),0,0)}
   if(!P.bg.startsWith("room")){c.fillStyle="#f4f8ff";c.fillRect(0,GR,W,H-GR);c.fillStyle="#c9d6f2";c.fillRect(0,GR,W,1)}
   const pos={},head={};
@@ -1853,7 +1855,7 @@ function showStory(){
 }
 document.getElementById("storyBtn").onclick=showStory;
 /* ---------- Unser Haus (sammelt die Geschenke) ---------- */
-const HOME_NAMES={1:"Grundstein",2:"Fotowand",3:"Kissen",4:"Lichterkette",5:"Blockkopf",6:"Bademäntel",7:"Sofa + Fuggler",8:"Herzbrief",9:"Kamin + Dino",10:"Kerze",11:"Schlittschuhe",12:"Räucherstäbchen",13:"Hundekörbchen",14:"Futternapf",15:"{hund} im Körbchen",16:"Tisch + Kakao",17:"Weihnachtsbaum",18:"Keksdose",19:"Feuer im Kamin",20:"Familienfoto",21:"Armband",22:"Glocke an der Tür",23:"Sternenkarte",24:"Notizbuch"};
+const HOME_NAMES={1:"Grundstein",2:"Fotowand",3:"Kissen",4:"Lichterkette",5:"Blockkopf",6:"Bademäntel",7:"Sofa + Fuggler",8:"Herzbrief",9:"Kamin + Dino",10:"Kerze",11:"Schlittschuhe",12:"Räucherstäbchen",13:"Hundekörbchen",14:"Futternapf",15:"Weihnachtsbaum",16:"Tisch + Kakao",17:"{hund} im Körbchen",18:"Keksdose",19:"Feuer im Kamin",20:"Familienfoto",21:"Armband",22:"Glocke an der Tür",23:"Sternenkarte",24:"Notizbuch"};
 let HOME_SPR=null;
 function homeSprites(){if(HOME_SPR)return HOME_SPR;const S={},mk=(rows,map)=>{const G=Grid(Math.max(...rows.map(r=>r.length)),rows.length);G.sprite(rows,map,0,0);const c=document.createElement("canvas");G.pad().paint(c,1);return c};
   S.fotos=mk(["kkkkk.kkkkk.kkkkk","kbbbk.kpppk.kgggk","kbwbk.kpwpk.kgwgk","kbbbk.kpppk.kgggk","kkkkk.kkkkk.kkkkk"],{k:"#fff6e0",b:"#7cc4ff",p:"#ff8fc0",g:"#8fe06a",w:"#ffffff"});
@@ -1899,7 +1901,7 @@ function homeView(hl,big,opt){opt=opt||{};
   if(has(4)){add(4,()=>{const cols=["#e83a3a","#ffd23a","#35c45a","#3ac8f0"];for(let x=0;x<W;x++){const y=3+Math.round(Math.sin(x/6)*1.5);c.fillStyle="#2e5a3a";c.fillRect(x,y,1,1);if(x%6===0){c.fillStyle=cols[(x/6)%4];c.fillRect(x,y+1,2,2)}}},80,5)}
   if(has(9)){put(has(19)||opt.fire?"kaminF":"kamin",128);add(9,()=>put("dino",125,F-26-13),132,F-30)}
   add(19,()=>{},140,F-10);
-  add(17,()=>put("treeD",104),116,F-24);
+  add(15,()=>put("treeD",104),116,F-24);
   add(16,()=>{put("table",20);put("kakao",22,F-6-10)},26,F-14);
   add(18,()=>put("plate",33,F-6-9),40,F-12);
   add(21,()=>put("armband",30,F-6-8),34,F-12);
@@ -1907,7 +1909,7 @@ function homeView(hl,big,opt){opt=opt||{};
   add(3,()=>put("kissen",has(7)?72:72,has(7)?F-12:F-3),75,F-8);
   add(24,()=>put("buch",has(9)?140:70,has(9)?F-26-11:null),146,F-30);
   add(13,()=>put("basket",86),92,F-2);
-  add(15,()=>put("dog",84,F-15-1),94,F-10);
+  add(17,()=>put("dog",84,F-15-1),94,F-10);
   add(14,()=>put("napf",100),102,F-2);
   add(1,()=>put("brick",46,F-6),50,F-4);
   if(opt.raw)return cv;
@@ -1925,7 +1927,7 @@ function showHome(){
   const sv=el("button","btn red","Bild speichern");sv.onclick=()=>{const src=homeView(0,true,{raw:true}),big=document.createElement("canvas");big.width=src.width*8;big.height=src.height*8;const x=big.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(src,0,0,big.width,big.height);saveCanvas(big,"unser-haus.png")};content.appendChild(sv);
   const close=el("button","btn","Schliessen");close.onclick=hide;content.appendChild(close);
   overlay.classList.add("show");overlay.querySelector(".win").scrollTop=0}
-const NEW_OBJ={1:"brick",2:"fotos",3:"kissen",4:"lichter",5:"block",6:"robe",7:"fug",8:"brief",9:"dino",10:"kerze",11:"skates",12:"raeucher",13:"basket",14:"napf",15:"dog",16:"kakao",17:"treeD",18:"plate",19:"kaminF",20:"frame",21:"armband",22:"glocke",23:"sterne",24:"buch"};
+const NEW_OBJ={1:"brick",2:"fotos",3:"kissen",4:"lichter",5:"block",6:"robe",7:"fug",8:"brief",9:"dino",10:"kerze",11:"skates",12:"raeucher",13:"basket",14:"napf",15:"treeD",16:"kakao",17:"dog",18:"plate",19:"kaminF",20:"frame",21:"armband",22:"glocke",23:"sterne",24:"buch"};
 function objView(d){const S=homeSprites(),src=S[NEW_OBJ[d]];const w=el("div","newobj");if(!src)return w;
   const sc=Math.max(3,Math.min(9,Math.floor(Math.min(150/src.width,120/src.height))));const c=document.createElement("canvas");c.width=src.width*sc;c.height=src.height*sc;
   const x=c.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(src,0,0,c.width,c.height);c.className="newobjcv";w.appendChild(c);return w}
