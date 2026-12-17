@@ -666,6 +666,10 @@ html.mob .ground::before,html.phone .ground::before{top:-14px!important;height:1
 @keyframes ipop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 .ifly{position:absolute;pointer-events:none;image-rendering:pixelated;animation:ifly 1.6s ease-out forwards;z-index:3}
 @keyframes ifly{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),-170px) scale(1.2);opacity:0}}
+
+.uwbox{position:relative;display:inline-block;margin:10px auto 6px;padding:14px 22px;background:#eef4fb;box-shadow:0 0 0 3px var(--ink)}
+.uwart{filter:grayscale(1) opacity(.55)}
+.uwstamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);font-family:'PixT',monospace;font-size:26px;color:#e8323c;border:4px solid #e8323c;padding:4px 12px;background:rgba(255,255,255,.75);letter-spacing:2px}
 </style>
 </head>
 <body>
@@ -804,8 +808,8 @@ const INHALT = {
   13: {typ:"irl", hint:"Im linken Schrank, hinter der Tür, ganz unten."},
   16: {typ:"irl", hint:"Am Schminktisch, in der mittleren Schublade."},
   18: {icon:"", typ:"gutschein", titel:"Einladung: Kekse backen", text:"Heute backen wir zusammen Kekse. {hund} darf zuschauen, aber nicht naschen."},
-  19: {typ:"irl"},
-  21: {typ:"irl", hand: true},
+  19: {typ:"irl", hint:"In der grauen Box."},
+  21: {typ:"irl", hint:"In der mittleren Schublade vom Schminktisch."},
   23: {typ:"irl", hand: true},
   24: {typ:"irl", titel:"Frohe Weihnachten!", text:"Das letzte Päckchen ist das wichtigste. Such Päckchen Nr. 24!"},
   1:  { typ:"stapel", titel:"Bau unser Haus!", text:"Tippe, um die Lebkuchensteine zu stapeln. Wie hoch schaffst du es?" },
@@ -1044,6 +1048,15 @@ function showContent(d){
     rv.appendChild(el("div","rn",IT.n));rv.appendChild(itemArt(IT.k,8));
     const ul=el("ol","fivelist");IT.list.forEach(x=>ul.appendChild(el("li",null,x)));rv.appendChild(ul);
     content.appendChild(rv);try{confetti(rv)}catch(e){}
+    const close=el("button","btn","Schliessen");close.onclick=hide;content.appendChild(close);
+    overlay.classList.add("show");overlay.querySelector(".win").scrollTop=0;return;
+  }
+  if(it.typ==="unterwegs"){
+    content.appendChild(el("h2",null,"Dein Geschenk ist unterwegs!"));
+    const box=el("div","uwbox");const art=itemArt(it.k,8);art.classList.add("uwart");box.appendChild(art);box.appendChild(el("div","uwstamp","UNTERWEGS"));
+    content.appendChild(box);
+    content.appendChild(el("div","rn",(IRL_ITEMS[d]&&IRL_ITEMS[d].n)||""));
+    content.appendChild(el("p",null,"Dein Geschenk ist noch auf dem Weg zu dir. Es kommt nach, versprochen. <3"));
     const close=el("button","btn","Schliessen");close.onclick=hide;content.appendChild(close);
     overlay.classList.add("show");overlay.querySelector(".win").scrollTop=0;return;
   }
@@ -1936,12 +1949,12 @@ function chapterExtras(d){
   const story=content.querySelector(":scope > .comic");
   const kids=[...content.children],closeBtn=kids.filter(k=>k.tagName==="BUTTON"&&/Schliessen/.test(k.textContent)).pop();
   const card=el("div","newhome");card.appendChild(el("div","nh",d===24?"UNSER ZUHAUSE IST KOMPLETT":fill(HOME_NAMES[d]).toUpperCase()));card.appendChild(d===24?homeView(d,true):objView(d));
-  const fb=content.querySelector(".irlfound");
-  const nodes=[];if(!fb)nodes.push(card);
+  const fb=content.querySelector(".irlfound");const unterwegs=INHALT[d]&&INHALT[d].typ==="unterwegs";
+  const nodes=[];if(!fb&&!unterwegs)nodes.push(card);
   if(MORGEN[d]){const m=el("div","morgen");const bw=document.createElement("canvas");bw.className="mbow";try{baumSprites().schleife.paint(bw,4)}catch(e){}m.appendChild(bw);m.appendChild(el("b",null,"MORGEN …"));m.appendChild(document.createTextNode(fill(MORGEN[d])));nodes.push(m)}
   nodes.forEach(n=>closeBtn?content.insertBefore(n,closeBtn):content.appendChild(n));
   if(fb)fb.addEventListener("click",()=>{collect(d);const rv=content.querySelector(".irlreveal");const same=[5,7,8,9,10,12,16,21,23,24].includes(d)&&d!==24;const node=same?el("div","nhtext","Zieht ab jetzt in euer Haus ein :)"):card;(rv||fb.parentNode).appendChild(node);node.classList.add("revealin")});
-  const done=()=>{if(!fb)collect(d)};
+  const done=()=>{if(!fb&&!unterwegs)collect(d)};
   if(story&&story.querySelector(".cnext")){
     const after=[...content.children].slice([...content.children].indexOf(story)+1).filter(n=>n!==closeBtn);
     after.forEach(n=>{n.style.display="none"});
