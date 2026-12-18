@@ -780,9 +780,9 @@ const STORY = {
   16:"{hund} hat das Sofa erobert. {sie} und {er} sitzen auf dem Teppich. Es fühlt sich trotzdem richtig an.",
   17:"{hund} zittert und kann nicht einschlafen. Also kuscheln sich alle drei vor den Kamin, und {sie} erzählt eine Gutenachtgeschichte. Ganz leise. Bis alle schlafen.",
   18:"Heute duftet das ganze Haus nach Keksen. {hund} darf zum ersten Mal beim Backen zuschauen. Am liebsten mag er die, die runterfallen.",
-  19:"Am Abend zählen sie, was sie schon haben: ein Dach, ein Sofa, ein Feuer, einen Hund. Und einander. Die Liste ist kurz und trotzdem alles.",
+  19:"Es wird kalt im Lebkuchenhaus. Die Streichhölzer sind nass, der Kamin bleibt dunkel. {sie} holt etwas Weiches aus dem Schrank: ein Longsleeve für {er}. Und für {hund} gibt es einen kleinen Pulli. Jetzt ist allen warm. Und zu zweit friert man sowieso weniger.",
   20:"{sie} stellt Milch und Kekse auf den Kamin. «Für den Weihnachtsmann», sagt sie. {er} isst nur einen. Vielleicht zwei.",
-  21:"Die längste Nacht des Jahres. Im Lebkuchenhaus brennt Licht. Dann klopft es. Vor der Tür liegt nur ein kleines Päckchen, daneben Stiefelabdrücke im Schnee. Darin: ein Armband für {er}. Damit er immer weiss, wo er hingehört. Drinnen schlagen vier Herzen ziemlich nah beieinander.",
+  21:"Die längste Nacht des Jahres. Der Kamin ist immer noch kalt. Dann klopft es. Vor der Tür liegt nur ein kleines Päckchen, daneben Stiefelabdrücke im Schnee. Darin: ein Feuerzeug. Kurz darauf brennt das Feuer. Ein Dach, ein Sofa, ein Feuer, ein Hund. Und einander. Die Liste ist kurz und trotzdem alles.",
   22:"Über dem Wald dreht ein Schlitten seine Runden. {hund} bellt ihn an, bis er hinter dem Mond verschwindet. Probeflug, vermutet {er}.",
   23:"Alles ist fertig. Das Haus steht, die Geschenke liegen bereit, der Baum leuchtet. «Das haben wir gebaut», flüstert {sie}. «Wir zwei.»",
   24:"Heiligabend. Im Kamin poltert es, oben schauen zwei Stiefel heraus, und drinnen sitzen zwei Pinguine und ein Dackel vor dem Feuer. Das ist kein Haus mehr. Das ist ein Zuhause. Frohe Weihnachten, {er}."
@@ -808,8 +808,8 @@ const INHALT = {
   13: {typ:"irl", hint:"Im linken Schrank, hinter der Tür, ganz unten."},
   16: {typ:"irl", hint:"Am Schminktisch, in der mittleren Schublade."},
   18: {icon:"", typ:"gutschein", titel:"Einladung: Kekse backen", text:"Heute backen wir zusammen Kekse. {hund} darf zuschauen, aber nicht naschen."},
-  19: {typ:"irl", hint:"In der grauen Box."},
-  21: {typ:"irl", hint:"In der mittleren Schublade vom Schminktisch."},
+  19: {typ:"irl", hint:"Am Schminktisch, in der mittleren Schublade."},
+  21: {typ:"irl", hint:"In der grauen Box."},
   23: {typ:"irl", hand: true},
   24: {typ:"irl", titel:"Frohe Weihnachten!", text:"Das letzte Päckchen ist das wichtigste. Such Päckchen Nr. 24!"},
   1:  { typ:"stapel", titel:"Bau unser Haus!", text:"Tippe, um die Lebkuchensteine zu stapeln. Wie hoch schaffst du es?" },
@@ -1139,6 +1139,7 @@ function pxText(c,t,x,y,col,sc){sc=sc||1;t=String(t).toUpperCase();const w=t.len
 
 const ITEM_ART={
  block:[["gGgggggGgggg","gggggGgggggg","gggdgggggdgg","gdddgdgddddg","dddddddddddd","ddDddddddDdd","dddddDdddddd","dDddddddDddd","ddddddDddddd","dddDdddddddd"],{g:"#5fbf4a",G:"#8fe06a",d:"#8a5a36",D:"#6b4226"}],
+ longsleeve:[["....bbwwbb....","..bbbbbbbbbb..",".bBbbbbbbbbbb.","bBbbbbbbbbbbbb","bBb.bbbbbb.bbb","bb..bBbbbb..bb","bb..bBbbbb..bb","bb..bbbbbb..bb","hh..bbbbbb..hh","....bbbbbb....","....hhhhhh...."],{b:"#4a5a8a",B:"#6a7cb0",w:"#e8ecf5",h:"#33406a"}],
  armband:[["...sSsSsS...",".sS......sS.","S..........S","s..........s","S..........S",".sS.....hhs.","...sSsSshHh.","........hh.."],{s:"#9aa3b8",S:"#e8ecf5",h:"#c8ccd8",H:"#ffffff"}],
  brief:[["wwwwwwwwwwww","wWwwwwwwwwWw","wwWwwwwwwWww","wwwWwwwwWwww","wwwwWrrWwwww","wwwwrrrrwwww","wwwwwrrwwwww","wwwwwwwwwwww"],{w:"#fff6e0",W:"#b8c4e0",r:"#e83a3a"}],
  dino:[["........ggggg.",".......gggkggg",".......ggggggg",".......gggg...","..s...ggggg...",".sgs.ggggggggg","g.sgggggggg.g.","ggggggGGGg....",".ggggGGGGg....","..gggGGGg.....","...gg..gg.....","...gg..gg....."],{g:"#5fbf4a",G:"#c8f0a0",k:"#1b1030",s:"#ffd23a"}],
@@ -1171,8 +1172,8 @@ const IRL_ITEMS={
  12:{k:"raeucher",n:"RÄUCHERSTÄBCHEN",t:"Anzünden, Licht aus, durchatmen. Zuhause riecht jetzt nach uns."},
  13:{k:"@dackel",n:"MINI-DACKEL",t:"Lebkuchen hat einen kleinen Zwilling bekommen. Der muss nicht mal gefüttert werden."},
  16:{k:"kakao",n:"HOT COCOA",t:"Für einen Abend unter der Decke. Am besten mit mir."},
- 19:{k:"feuerzeug",n:"DAS FEUERZEUG",t:"Damit dir nie das Licht ausgeht."},
- 21:{k:"armband",n:"DAS ARMBAND",t:"Wie im Kapitel: etwas, das man immer bei sich trägt. Damit du an mich denkst, auch wenn ich nicht da bin."},
+ 19:{k:"longsleeve",n:"DAS LONGSLEEVE",t:"Wie im Kapitel: damit dir nie kalt ist. Und damit du immer etwas von mir bei dir hast."},
+ 21:{k:"feuerzeug",n:"DAS FEUERZEUG",t:"Wie im Kapitel: damit euch nie das Licht ausgeht. Auch nicht in der längsten Nacht."},
  23:{k:"sterne",n:"DIE STERNENKARTE",t:"So sah der Himmel aus, als alles angefangen hat."},
  24:{k:"buch",n:"DAS NOTIZBUCH",t:"Unser Buch. Die erste Seite ist schon geschrieben, der Rest gehört uns."}
 };
@@ -1216,13 +1217,14 @@ const COMIC={
  18:[{bg:"room",it:[["plate",40,48],["sie",10],["er",66]],cap:"Heute wird gebacken: Kekse!"},
      {bg:"room",it:[["plate",30,48],["dog",50]],cap:"{hund} schaut zu. Und klaut fast."}],
  19:[{bg:"roomdark",it:[["kamin",36],["sie",8],["er",70]],cap:"Die Streichhölzer sind nass. Es wird kalt.",say:[["er","Und jetzt?"]]},
-     {bg:"room",it:[["kamin",36,0,1,1],["feuerzeug",22,38],["sie",6],["dog",58],["er",78]],cap:"Zum Glück: ein Feuerzeug.",say:[["er","Ein Dach, ein Sofa, ein Feuer, ein Hund…"]]},
-     {bg:"room",it:[["sie",30],["heart",45,24],["er",50]],say:[["sie","Und einander."]]}],
+     {bg:"roomdark",it:[["kamin",36],["longsleeve",22,38],["sie",6],["dogP",58],["er",78]],cap:"Zum Glück: ein Longsleeve. Und ein Mini-Pulli für {hund}.",say:[["er","Warm. Und es riecht nach dir."]]},
+     {bg:"roomdark",it:[["sie",30],["heart",45,24],["er",50]],say:[["sie","Zu zweit friert man weniger."]]}],
  20:[{bg:"day",it:[["house",0],["sie",38],["dog",52],["er",76]],cap:"Alle vor dem Haus aufstellen!",say:[["sie","Lächeln!"]]},
      {bg:"day",it:[["sie",14],["fug",34],["dog",46],["er",72],["heart",44,14]],cap:"Klick. Das Bild kommt aufs Handy."}],
  21:[{bg:"night",it:[["house",30,0,1]],cap:"Die längste Nacht des Jahres. Dann klopft es."},
-     {bg:"night",it:[["armband",40,48],["boot",56,52],["dog",8]],cap:"Vor der Tür liegt nur ein kleines Päckchen. Daneben: Stiefelabdrücke im Schnee."},
-     {bg:"room",it:[["sie",4],["fug",24,-2],["dog",40],["er",72],["armband",76,30],["heart",50,18]],cap:"Ein Armband für {er}, damit er immer weiss, wo er hingehört."}],
+     {bg:"night",it:[["feuerzeug",40,44],["boot",56,52],["dog",8]],cap:"Vor der Tür liegt nur ein kleines Päckchen. Daneben: Stiefelabdrücke im Schnee."},
+     {bg:"room",it:[["kamin",36,0,1,1],["sie",6],["er",50]],cap:"Darin: ein Feuerzeug. Endlich brennt das Feuer.",say:[["er","Ein Dach, ein Sofa, ein Feuer, ein Hund…"]]},
+     {bg:"room",it:[["kamin",36,0,1,1],["sie",30],["heart",45,24],["er",50]],say:[["sie","Und einander."]]}],
  22:[{bg:"night",it:[["sleigh",50,12],["dog",30]],cap:"Über dem Wald dreht ein Schlitten seine Runden. {hund} bellt ihn an."},
      {bg:"night",it:[["sleigh",80,4],["er",40]],say:[["er","Darf ich mal steuern?"]]}],
  23:[{bg:"night",it:[["house",14,0,1],["tree",58,0,1],["sie",44],["er",80]],cap:"Alles ist fertig.",say:[["sie","Das haben wir gebaut."]]},
@@ -1277,7 +1279,8 @@ function comicSprites(){if(COMIC_SPR)return COMIC_SPR;const S={},mk=(w,h,f)=>{co
   S.zz=mk(10,9,G=>G.sprite(["....www","......w",".....w.","....www","www....","..w....","www...."],{w:"#ffffff"},1,1));
   const hc=document.createElement("canvas");paintHeart(hc,1);S.heart=hc;
   S.dog=(()=>{const c=document.createElement("canvas");baumSprites().dackel.paint(c,1);return c})();
-  S.fug=itemArt("fuggler",1);S.armband=itemArt("armband",1);S.kakao=itemArt("kakao",1);["block","dino","kerze","raeucher","feuerzeug","sterne","buch","brief"].forEach(k=>S[k]=itemArt(k,1));
+  S.dogP=(()=>{const c=document.createElement("canvas");baumSprites().dackel.paint(c,1);const x=c.getContext("2d");const rows=[[8,"#e83a3a"],[9,"#ffffff"],[10,"#c8323c"],[11,"#c8323c"]];rows.forEach(([y,col])=>{x.fillStyle=col;x.fillRect(4,y,9,1)});x.fillStyle="#2e8b57";[5,8,11].forEach(px=>x.fillRect(px,9,1,1));x.fillStyle="#ffffff";[6,10].forEach(px=>x.fillRect(px,11,1,1));x.fillStyle="#2e8b57";x.fillRect(13,8,1,3);return c})();
+  S.fug=itemArt("fuggler",1);S.armband=itemArt("armband",1);S.longsleeve=itemArt("longsleeve",1);S.kakao=itemArt("kakao",1);["block","dino","kerze","raeucher","feuerzeug","sterne","buch","brief"].forEach(k=>S[k]=itemArt(k,1));
   COMIC_SPR=S;return S}
 function comicPanel(P,d){
   const ROOM=P.bg==="room"||P.bg==="roomdark",KX=ROOM?160/96:1;
@@ -1287,16 +1290,16 @@ function comicPanel(P,d){
   if(P.bg==="day"){sky("#9fd3ff","#cfe9ff");c.fillStyle="#ffffff";[[10,8],[60,12],[80,6]].forEach(([x,y])=>{c.fillRect(x,y,10,2);c.fillRect(x+2,y-1,6,1)})}
   if(P.bg==="night"||P.bg==="storm"){sky(P.bg==="storm"?"#141c3a":"#1b2a5a",P.bg==="storm"?"#1e2a50":"#2a4488");c.fillStyle="#ffffff";for(let i=0;i<(P.bg==="storm"?90:22);i++)c.fillRect(Math.floor(R()*W),Math.floor(R()*GR),1,1);
     if(P.bg==="night"){c.fillStyle="#fff6c8";for(let y=-3;y<=3;y++)for(let x=-3;x<=3;x++)if(x*x+y*y<=10)c.fillRect(84+x,9+y,1,1)}}
-  const FURN={sofa:7,kamin:9,tree:15,table:16,basket:13,dog:17},upto=Math.max(0,(d||1)-1);
-  if(ROOM){const fire=P.it.some(i=>i[0]==="kamin"&&i[3]);c.drawImage(homeView(0,false,{raw:true,upto,fire}),0,0)}
+  const FURN={sofa:7,kamin:9,tree:15,table:16,basket:13,dog:17,dogP:17},upto=Math.max(0,(d||1)-1);
+  if(ROOM){const fire=P.it.some(i=>i[0]==="kamin"&&i[3]);c.drawImage(homeView(0,false,{raw:true,upto,fire,pulli:P.it.some(i=>i[0]==="dogP")}),0,0)}
   if(!P.bg.startsWith("room")){c.fillStyle="#f4f8ff";c.fillRect(0,GR,W,H-GR);c.fillStyle="#c9d6f2";c.fillRect(0,GR,W,1)}
   const pos={},head={};
   P.it.forEach(([k,x,y,a,b])=>{let img=S[k];x=x*KX;if(y>0&&!["sie","er","dog","fug"].includes(k))y=y*KX;
-    if(ROOM&&FURN[k]&&upto>=FURN[k]){if(k==="dog")pos.dog=94;return}
+    if(ROOM&&FURN[k]&&upto>=FURN[k]){if(k==="dog"||k==="dogP")pos.dog=94;return}
     if(k==="house")img=a?S.houseL:S.house;if(k==="kamin")img=a&&b?S.kaminFS:a?S.kaminF:b?S.kaminS:S.kamin;if(k==="tree")img=a?S.treeD:S.tree;
     if(!img)return;const fly=!["sie","er","dog","fug"].includes(k)&&y>0;
     const yy=fly?y:GR-img.height+1+(y||0);
-    if(k==="sie"||k==="er"||k==="dog"||k==="fug"){pos[k]=x+img.width/2;head[k]=yy}
+    if(k==="sie"||k==="er"||k==="dog"||k==="dogP"||k==="fug"){pos[k]=x+img.width/2;head[k]=yy}
     c.drawImage(img,Math.round(x),Math.round(yy))});
   if(P.bg==="roomdark"){c.fillStyle="rgba(10,10,40,.45)";c.fillRect(0,0,W,H)}
   if(P.cap){wrap.appendChild(el("div","ccap",fill(P.cap)))}
@@ -1868,7 +1871,7 @@ function showStory(){
 }
 document.getElementById("storyBtn").onclick=showStory;
 /* ---------- Unser Haus (sammelt die Geschenke) ---------- */
-const HOME_NAMES={1:"Grundstein",2:"Fotowand",3:"Kissen",4:"Lichterkette",5:"Blockkopf",6:"Bademäntel",7:"Sofa + Fuggler",8:"Herzbrief",9:"Kamin + Dino",10:"Kerze",11:"Schlittschuhe",12:"Räucherstäbchen",13:"Hundekörbchen",14:"Futternapf",15:"Weihnachtsbaum",16:"Tisch + Kakao",17:"{hund} im Körbchen",18:"Keksdose",19:"Feuer im Kamin",20:"Familienfoto",21:"Armband",22:"Glocke an der Tür",23:"Sternenkarte",24:"Notizbuch"};
+const HOME_NAMES={1:"Grundstein",2:"Fotowand",3:"Kissen",4:"Lichterkette",5:"Blockkopf",6:"Bademäntel",7:"Sofa + Fuggler",8:"Herzbrief",9:"Kamin + Dino",10:"Kerze",11:"Schlittschuhe",12:"Räucherstäbchen",13:"Hundekörbchen",14:"Futternapf",15:"Weihnachtsbaum",16:"Tisch + Kakao",17:"{hund} im Körbchen",18:"Keksdose",19:"Pulli für {hund}",20:"Familienfoto",21:"Feuer im Kamin",22:"Glocke an der Tür",23:"Sternenkarte",24:"Notizbuch"};
 let HOME_SPR=null;
 function homeSprites(){if(HOME_SPR)return HOME_SPR;const S={},mk=(rows,map)=>{const G=Grid(Math.max(...rows.map(r=>r.length)),rows.length);G.sprite(rows,map,0,0);const c=document.createElement("canvas");G.pad().paint(c,1);return c};
   S.fotos=mk(["kkkkk.kkkkk.kkkkk","kbbbk.kpppk.kgggk","kbwbk.kpwpk.kgwgk","kbbbk.kpppk.kgggk","kkkkk.kkkkk.kkkkk"],{k:"#fff6e0",b:"#7cc4ff",p:"#ff8fc0",g:"#8fe06a",w:"#ffffff"});
@@ -1881,7 +1884,7 @@ function homeSprites(){if(HOME_SPR)return HOME_SPR;const S={},mk=(rows,map)=>{co
   S.frame=mk(["yyyyyyyyyyyy","ybbbbbbbbbby","ybbbbbbbbbby","ybwwbbbbwwby","ybkkbbbbkkby","ybwwbbbbwwby","ybbbbbbbbbby","yyyyyyyyyyyy"],{y:"#ffd23a",b:"#9fd3ff",w:"#ffffff",k:"#1b1030"});
   S.lichter=mk(["g..g..g..g..g..g..g","gggggggggggggggggggg",".r..y..b..r..y..b..",".r..y..b..r..y..b.."],{g:"#2e5a3a",r:"#e83a3a",y:"#ffd23a",b:"#3ac8f0"});
   S.glocke=mk(["..k..",".yyy.",".yyy.","yyyyy","..r.."],{k:"#e83a3a",y:"#ffd23a",r:"#e83a3a"});
-  const cs=comicSprites();["brick","sofa","kamin","kaminF","dog","fug","tree","treeD","plate","kakao","armband","block","dino","kerze","raeucher","sterne","buch","brief"].forEach(k=>S[k]=cs[k]);
+  const cs=comicSprites();["brick","sofa","kamin","kaminF","dog","fug","tree","treeD","plate","kakao","armband","longsleeve","dogP","block","dino","kerze","raeucher","sterne","buch","brief"].forEach(k=>S[k]=cs[k]);
   HOME_SPR=S;return S}
 function roomBg(c,W,H,F,pw,noFloor){
   for(let y=0;y<F;y++){c.fillStyle=y%7===6?"#522a1f":"#5a2e22";c.fillRect(0,y,W,1)}
@@ -1912,17 +1915,17 @@ function homeView(hl,big,opt){opt=opt||{};
   add(10,()=>put("kerze",66,15),70,18);
   add(22,()=>put("glocke",13,36),15,38);
   if(has(4)){add(4,()=>{const cols=["#e83a3a","#ffd23a","#35c45a","#3ac8f0"];for(let x=0;x<W;x++){const y=3+Math.round(Math.sin(x/6)*1.5);c.fillStyle="#2e5a3a";c.fillRect(x,y,1,1);if(x%6===0){c.fillStyle=cols[(x/6)%4];c.fillRect(x,y+1,2,2)}}},80,5)}
-  if(has(9)){put(has(19)||opt.fire?"kaminF":"kamin",128);add(9,()=>put("dino",125,F-26-13),132,F-30)}
-  add(19,()=>{},140,F-10);
+  if(has(9)){put(has(21)||opt.fire?"kaminF":"kamin",128);add(9,()=>put("dino",125,F-26-13),132,F-30)}
+  add(21,()=>{},140,F-10);
   add(15,()=>put("treeD",104),116,F-24);
   add(16,()=>{put("table",20);put("kakao",22,F-6-10)},26,F-14);
   add(18,()=>put("plate",33,F-6-9),40,F-12);
-  add(21,()=>put("armband",30,F-6-8),34,F-12);
+  add(19,()=>{},94,F-10);
   if(has(7)){put("sofa",52);add(7,()=>put("fug",58,F-15-6),64,F-18)}
   add(3,()=>put("kissen",has(7)?72:72,has(7)?F-12:F-3),75,F-8);
   add(24,()=>put("buch",has(9)?140:70,has(9)?F-26-11:null),146,F-30);
   add(13,()=>put("basket",86),92,F-2);
-  add(17,()=>put("dog",84,F-15-1),94,F-10);
+  add(17,()=>put(has(19)||opt.pulli?"dogP":"dog",84,F-15-1),94,F-10);
   add(14,()=>put("napf",100),102,F-2);
   add(1,()=>put("brick",46,F-6),50,F-4);
   if(opt.raw)return cv;
@@ -1940,7 +1943,7 @@ function showHome(){
   const sv=el("button","btn red","Bild speichern");sv.onclick=()=>{const src=homeView(0,true,{raw:true}),big=document.createElement("canvas");big.width=src.width*8;big.height=src.height*8;const x=big.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(src,0,0,big.width,big.height);saveCanvas(big,"unser-haus.png")};content.appendChild(sv);
   const close=el("button","btn","Schliessen");close.onclick=hide;content.appendChild(close);
   overlay.classList.add("show");overlay.querySelector(".win").scrollTop=0}
-const NEW_OBJ={1:"brick",2:"fotos",3:"kissen",4:"lichter",5:"block",6:"robe",7:"fug",8:"brief",9:"dino",10:"kerze",11:"skates",12:"raeucher",13:"basket",14:"napf",15:"treeD",16:"kakao",17:"dog",18:"plate",19:"kaminF",20:"frame",21:"armband",22:"glocke",23:"sterne",24:"buch"};
+const NEW_OBJ={1:"brick",2:"fotos",3:"kissen",4:"lichter",5:"block",6:"robe",7:"fug",8:"brief",9:"dino",10:"kerze",11:"skates",12:"raeucher",13:"basket",14:"napf",15:"treeD",16:"kakao",17:"dog",18:"plate",19:"dogP",20:"frame",21:"kaminF",22:"glocke",23:"sterne",24:"buch"};
 function objView(d){const S=homeSprites(),src=S[NEW_OBJ[d]];const w=el("div","newobj");if(!src)return w;
   const sc=Math.max(3,Math.min(9,Math.floor(Math.min(150/src.width,120/src.height))));const c=document.createElement("canvas");c.width=src.width*sc;c.height=src.height*sc;
   const x=c.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(src,0,0,c.width,c.height);c.className="newobjcv";w.appendChild(c);return w}
